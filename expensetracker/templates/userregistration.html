@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Registration</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f1e4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .register-box {
+      background-color: lab(97.04% -1.01 0.72);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px 35px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .register-box h3 {
+      text-align: center;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    .form-control, .form-select {
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+    }
+
+    .form-check-label {
+      color: #2c3e50;
+    }
+
+    .btn-custom {
+      background-color: #0d6efd;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      width: 100%;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      background-color: #0b5ed7;
+    }
+
+    @media (max-width: 576px) {
+      .register-box {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+    <h3>User Registration</h3>
+    <form action="/adduser/" method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="userid" class="form-label">User ID</label>
+        <input type="text" class="form-control" id="userid" name="userid" required placeholder="Enter your user ID">
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required placeholder="Enter password">
+      </div>
+
+      <div class="mb-3">
+        <label for="username" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="username" name="username" required placeholder="Enter your name">
+      </div>
+
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Mobile Number</label>
+        <input type="tel" class="form-control" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="Enter 10-digit number">
+      </div>
+
+      <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" class="form-control" id="age" name="age" min="18" required placeholder="Enter age (18+)">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Gender</label>
+        <div class="d-flex gap-3 mt-1">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required>
+            <label class="form-check-label" for="male">Male</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="gender" id="female" value="Female" required>
+            <label class="form-check-label" for="female">Female</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="occupation" class="form-label">Occupation</label>
+        <select class="form-select" id="occupation" name="occupation" required>
+          <option value="" disabled selected>Select Occupation</option>
+          <option value="Student">Student</option>
+          <option value="Housewife">Housewife</option>
+          <option value="Business">Business</option>
+          <option value="Employee">Employee</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <input type="text" class="form-control" id="city" name="city" required placeholder="Enter your city">
+      </div>
+
+      <button type="submit" class="btn btn-custom">Register</button>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
